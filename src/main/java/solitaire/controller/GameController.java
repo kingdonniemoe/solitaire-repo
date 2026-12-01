@@ -118,7 +118,7 @@ public class GameController {
         if (!(game instanceof AutomatedGame automated)) {
             return false;
         }
-        boolean moved = automated.playNextMove();
+        boolean moved = automated.playNext();
         if (automated.isGameOver()) {
             message = gameOverMessage();
         }

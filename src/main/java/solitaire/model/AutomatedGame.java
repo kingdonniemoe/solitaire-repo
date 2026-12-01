@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-public class AutomatedGame extends SolitaireGame {
+public class AutomatedGame extends SolitaireGame implements SelfPlaying {
     private final Random random;
 
     public AutomatedGame(Board board) {
@@ -16,6 +16,12 @@ public class AutomatedGame extends SolitaireGame {
         this.random = Objects.requireNonNull(random, "random");
     }
 
+    @Override
+    public boolean hasNext() {
+        return !isGameOver();
+    }
+
+    @Override
     public boolean playNext() {
         List<Move> moves = getValidMoves();
 

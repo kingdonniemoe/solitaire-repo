@@ -20,7 +20,7 @@ class AutomatedGameTest {
     void eachAutomatedMoveRemovesExactlyOnePeg() {
         AutomatedGame game = seededGame(5);
 
-        boolean moved = game.playNextMove();
+        boolean moved = game.playNext();
 
         assertTrue(moved);
         assertEquals(31, game.getPegsLeft());
@@ -30,7 +30,7 @@ class AutomatedGameTest {
     void firstAutomatedMoveOnEnglishLandsInCenter() {
         AutomatedGame game = seededGame(5);
 
-        game.playNextMove();
+        game.playNext();
 
         assertEquals(Cell.PEG, game.getBoard().getCell(game.getBoard().getCenter()));
     }
@@ -40,8 +40,8 @@ class AutomatedGameTest {
         AutomatedGame first = seededGame(6);
         AutomatedGame second = seededGame(6);
 
-        while (first.playNextMove()) {
-            second.playNextMove();
+        while (first.playNext()) {
+            second.playNext();
         }
 
         assertTrue(second.isGameOver());
@@ -55,7 +55,7 @@ class AutomatedGameTest {
 
         int moves = 0;
 
-        while (game.playNextMove()) {
+        while (game.playNext()) {
             moves++;
         }
 
@@ -68,12 +68,12 @@ class AutomatedGameTest {
     void noMoveIsMadeAfterAutoGameIsOver() {
         AutomatedGame game = seededGame(5);
 
-        while (game.playNextMove()) {
+        while (game.playNext()) {
 
         }
         int pegsAtEnd = game.getPegsLeft();
 
-        boolean moved = game.playNextMove();
+        boolean moved = game.playNext();
 
         assertFalse(moved);
         assertEquals(pegsAtEnd, game.getPegsLeft());

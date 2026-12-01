@@ -24,22 +24,26 @@ public class ManualGame extends SolitaireGame {
         return applyMove(from, to);
     }
 
+    /**
+     * Moves remaining pegs into randomly chosen holes.
+     * 
+     * @return
+     */
     public boolean randomize() {
         if (isGameOver()) {
             return false;
         }
         Board board = getBoard();
-        int pegs = board.countPegs();
+        int pegCount = board.countPegs();
         List<Position> holes = board.getHoles();
         for (int attempt = 0; attempt < MAX_SHUFFLES; attempt++) {
             Collections.shuffle(holes, random);
-            for (int i = 0; i < holes.size(); i++) {
-                board.setCell(holes.get(i), i < pegs ? Cell.PEG : Cell.EMPTY);
-            }
+            arrangePegs(holes.subList(0, pegCount));
             if (!isGameOver()) {
                 break;
             }
         }
+        recordRandomize();
         return true;
     }
 }
