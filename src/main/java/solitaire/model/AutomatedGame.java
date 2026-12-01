@@ -16,7 +16,7 @@ public class AutomatedGame extends SolitaireGame {
         this.random = Objects.requireNonNull(random, "random");
     }
 
-    public boolean playNextMove() {
+    public boolean playNext() {
         List<Move> moves = getValidMoves();
 
         if (moves.isEmpty()) {

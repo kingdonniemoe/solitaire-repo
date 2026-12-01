@@ -1,8 +1,11 @@
 package solitaire.model;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * 
@@ -11,6 +14,7 @@ import java.util.Objects;
 public abstract class SolitaireGame {
 
     private final Board board;
+    private final List<GameEvent> history = new ArrayList<>();
 
     protected SolitaireGame(Board board) {
         this.board = Objects.requireNonNull(board, "board");
@@ -18,6 +22,10 @@ public abstract class SolitaireGame {
 
     public Board getBoard() {
         return board;
+    }
+
+    public List<GameEvent> getHistory() {
+        return List.copyOf(history);
     }
 
     public int getPegsLeft() {
@@ -36,7 +44,35 @@ public abstract class SolitaireGame {
         board.setCell(move.getFrom(), Cell.EMPTY);
         board.setCell(move.getOver(), Cell.EMPTY);
         board.setCell(move.getTo(), Cell.PEG);
+        history.add(new MoveEvent(from, to));
         return true;
+    }
+
+    /**
+     * Puts pegs in the given holes.
+     * 
+     * @throws IllegalArgumentException if a position isnt a hole, or the number of
+     *                                  pegs would change
+     */
+    protected void arrangePegs(Collection<Position> pegs) {
+        Set<Position> chosen = new HashSet<>(pegs);
+        List<Position> holes = board.getHoles();
+        if (chosen.size() != board.countPegs() || !holes.containsAll(chosen)) {
+            throw new IllegalArgumentException("Pegs must be in holes, and the number of pegs cant change");
+        }
+        for (Position hole : holes) {
+            board.setCell(hole, chosen.contains(hole) ? Cell.PEG : Cell.EMPTY);
+        }
+    }
+
+    protected void recordRandomize() {
+        List<Position> pegs = new ArrayList<>();
+        for (Position hole : board.getHoles()) {
+            if (board.getCell(hole) == Cell.PEG) {
+                pegs.add(hole);
+            }
+        }
+        history.add(new RandomizeEvent(pegs));
     }
 
     public List<Move> getValidMoves() {
