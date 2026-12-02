@@ -112,7 +112,7 @@ public class SolitaireApp extends Application {
     }
 
     private void onAutoPlayTick() {
-        controller.autoStep();
+        controller.step();
         if (controller.getGame().isGameOver()) {
             autoplay.stop();
         }

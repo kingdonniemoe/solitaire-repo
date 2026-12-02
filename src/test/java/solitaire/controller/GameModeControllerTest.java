@@ -44,7 +44,7 @@ class GameModeControllerTest {
     void autoStepMakesMove() {
         GameController controller = automatedController();
 
-        assertTrue(controller.autoStep());
+        assertTrue(controller.step());
 
         assertEquals(31, controller.getGame().getPegsLeft());
     }
@@ -53,7 +53,7 @@ class GameModeControllerTest {
     void autoStepDoesNothingInManualGame() {
         GameController controller = new GameController();
 
-        assertFalse(controller.autoStep());
+        assertFalse(controller.step());
 
         assertEquals(32, controller.getGame().getPegsLeft());
     }
@@ -106,7 +106,7 @@ class GameModeControllerTest {
     @Test
     void randomizeIsNotAvaialbeOnceGameIsOver() {
         GameController controller = automatedController();
-        while (controller.autoStep()) {
+        while (controller.step()) {
 
         }
 
