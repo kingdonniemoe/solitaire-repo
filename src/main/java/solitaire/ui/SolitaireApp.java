@@ -8,6 +8,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
@@ -31,6 +32,7 @@ public class SolitaireApp extends Application {
     private ToggleGroup modeGroup;
     private TextField sizeField;
     private Button randomizeButton;
+    private CheckBox recordBox;
     private Label statusLabel;
     private BoardView boardView;
     private Timeline autoplay;
@@ -49,9 +51,10 @@ public class SolitaireApp extends Application {
 
         typeGroup = new ToggleGroup();
         modeGroup = new ToggleGroup();
+        recordBox = new CheckBox("Record game");
         VBox choosers = new VBox(20,
                 buildChooser("Board Type", typeGroup, BoardType.values(), BoardType.ENGLISH),
-                buildChooser("Game Mode", modeGroup, GameMode.values(), GameMode.MANUAL));
+                buildChooser("Game Mode", modeGroup, GameMode.values(), GameMode.MANUAL), recordBox);
 
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(16));
@@ -95,25 +98,36 @@ public class SolitaireApp extends Application {
             refresh();
         });
 
-        return new VBox(8, new Label("Board size"), sizeField, newGameButton, randomizeButton);
+        Button replayButton = new Button("Replay");
+        replayButton.setOnAction(event -> onReplay());
+
+        return new VBox(8, new Label("Board size"), sizeField, newGameButton, randomizeButton, replayButton);
     }
 
     private void onNewGame() {
-        autoplay.stop();
 
         BoardType type = (BoardType) typeGroup.getSelectedToggle().getUserData();
         GameMode mode = (GameMode) modeGroup.getSelectedToggle().getUserData();
-        controller.newGame(type, sizeField.getText(), mode);
 
-        if (controller.getMode() == GameMode.AUTOMATED && !controller.getGame().isGameOver()) {
+        if (controller.newGame(type, sizeField.getText(), mode, recordBox.isSelected())) {
+            autoplay.stop();
+            if (controller.isSelfPlaying()) {
+                autoplay.play();
+            }
+        }
+        refresh();
+    }
+
+    private void onReplay() {
+        if (controller.replay()) {
+            autoplay.stop();
             autoplay.play();
         }
         refresh();
     }
 
     private void onAutoPlayTick() {
-        controller.step();
-        if (controller.getGame().isGameOver()) {
+        if (!controller.step()) {
             autoplay.stop();
         }
         refresh();
