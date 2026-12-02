@@ -24,7 +24,7 @@ import javafx.util.Duration;
 
 public class SolitaireApp extends Application {
 
-    private static final Duration AUTOPLAY_DELAY = Duration.millis(400);
+    private static final Duration AUTOPLAY_DELAY = Duration.millis(800);
 
     private final GameController controller = new GameController();
 
